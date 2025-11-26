@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Number Operations – Simple Tools</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #faf7ff;
+        padding: 20px;
+    }
+    h1 {
+        text-align: center;
+        color: #4a148c;
+    }
+    .box {
+        background: white;
+        padding: 15px;
+        margin-bottom: 20px;
+        border-radius: 8px;
+        box-shadow: 0 0 8px rgba(0,0,0,0.1);
+    }
+    button {
+        background: #6a1b9a;
+        color: white;
+        padding: 10px 15px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+    button:hover {
+        background: #4a148c;
+    }
+    input {
+        width: 100%;
+        padding: 8px;
+        margin: 8px 0;
+        border: 1px solid #bbb;
+        border-radius: 5px;
+    }
+</style>
+</head>
+<body>
+
+<h1>Number Operations</h1>
+
+<div class="box">
+    <h2>Enter numbers (comma separated)</h2>
+    <input type="text" id="numbers" placeholder="Example: 10, 20, 5, 7">
+</div>
+
+<div class="box">
+    <button onclick="calculate()">Calculate</button>
+    
+    <h3>Results:</h3>
+    <p id="sum"></p>
+    <p id="average"></p>
+    <p id="largest"></p>
+    <p id="ascending"></p>
+    <p id="descending"></p>
+</div>
+
+<script>
+function calculate() {
+    let nums = document.getElementById("numbers").value
+                .split(",")
+                .map(Number);
+
+    if (nums.some(isNaN)) {
+        alert("Please enter valid numbers separated by commas.");
+        return;
+    }
+
+    let sum = nums.reduce((a,b) => a + b, 0);
+    let average = sum / nums.length;
+    let largest = Math.max(...nums);
+    let ascending = [...nums].sort((a,b) => a - b);
+    let descending = [...nums].sort((a,b) => b - a);
+
+    document.getElementById("sum").innerHTML = "<b>Sum:</b> " + sum;
+    document.getElementById("average").innerHTML = "<b>Average:</b> " + average;
+    document.getElementById("largest").innerHTML = "<b>Largest Number:</b> " + largest;
+    document.getElementById("ascending").innerHTML = "<b>Ascending Order:</b> " + ascending.join(", ");
+    document.getElementById("descending").innerHTML = "<b>Descending Order:</b> " + descending.join(", ");
+}
+</script>
+
+</body>
+</html>
